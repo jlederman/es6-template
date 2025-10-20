@@ -21,13 +21,14 @@ module.exports = merge(common, {
         },
         compress: true,
         allowedHosts: 'template.local',
-        proxy: {
-            '/post': {
-                 target: 'http://localhost:5000/',
-                 logLevel: 'debug' /*optional*/,
-                 secure: false,
+        proxy: [
+            {
+                context: '/post',
+                target: 'http://localhost:5000/',
+                logLevel: 'debug' /*optional*/,
+                secure: false,
             }
-         }
+        ]
     },
     module: {
         rules: [
